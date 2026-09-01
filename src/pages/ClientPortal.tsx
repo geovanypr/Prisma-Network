@@ -1108,7 +1108,13 @@ export const ClientPortal: React.FC = () => {
                     </button>
                     <div className="p-6 bg-[#F8F9FA] flex items-center justify-center border-b border-slate-100 group-hover:bg-slate-100/60 transition-colors min-h-[192px]">
                       {product.image ? (
-                        <img src={product.image} alt={product.name} className="h-44 w-full object-contain group-hover:scale-105 transition-transform duration-300" />
+                        product.externalLink ? (
+                          <a href={product.externalLink} target="_blank" rel="noreferrer" onClick={e => e.stopPropagation()} className="block h-44 w-full">
+                            <img src={product.image} alt={product.name} className="h-44 w-full object-contain group-hover:scale-105 transition-transform duration-300" />
+                          </a>
+                        ) : (
+                          <img src={product.image} alt={product.name} className="h-44 w-full object-contain group-hover:scale-105 transition-transform duration-300" />
+                        )
                       ) : (
                         <div className="h-44 w-full flex items-center justify-center text-slate-300">
                           <Package size={56} />
@@ -1173,8 +1179,15 @@ export const ClientPortal: React.FC = () => {
                   {/* Image panel */}
                   <div className="md:col-span-5 bg-slate-50 flex flex-col items-center justify-center p-8 border-r border-[#DEE2E6] min-h-72">
                     {selectedProduct.image ? (
-                      <img src={selectedProduct.image} alt={selectedProduct.name}
-                        className="max-h-72 w-full object-contain rounded-2xl transition-transform hover:scale-105 duration-300" />
+                      selectedProduct.externalLink ? (
+                        <a href={selectedProduct.externalLink} target="_blank" rel="noreferrer" onClick={e => e.stopPropagation()} className="block w-full">
+                          <img src={selectedProduct.image} alt={selectedProduct.name}
+                            className="max-h-72 w-full object-contain rounded-2xl transition-transform hover:scale-105 duration-300" />
+                        </a>
+                      ) : (
+                        <img src={selectedProduct.image} alt={selectedProduct.name}
+                          className="max-h-72 w-full object-contain rounded-2xl transition-transform hover:scale-105 duration-300" />
+                      )
                     ) : (
                       <div className="w-48 h-48 rounded-2xl bg-slate-200 flex items-center justify-center">
                         <Package size={56} className="text-slate-400" />
